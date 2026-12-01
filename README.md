@@ -10,6 +10,7 @@ Solutions used to be stored in different repositories for each year limiting the
 Solutions are written in Python and/or Rust.
 
 ## Table of contents
+ - [2026](#2026)
  - [2025](#2025)
  - [2024](#2024)
  - [2023](#2023)
@@ -22,6 +23,12 @@ Solutions are written in Python and/or Rust.
  - [2016](#2016)
  - [2015](#2015)
  - [Summary](#summary)
+
+## [2026](https://adventofcode.com/2026)
+|Day|URLs|Puzzle & Input|Stars|Python|Rust|Time part 1|Time part 2|
+|---|---|---|---|---|---|---|---|
+|Day 1: Dusty Shed|[Problem](https://adventofcode.com/2026/day/1) [Input](https://adventofcode.com/2026/day/1/input)|[puzzle.html](resources/year2026_day1_puzzle.html) [input.txt](resources/year2026_day1_input.txt)||[-](python/2026/day1.py)|[-](rust/src/2026/day1.rs)|-|-|
+|[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|0|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
 |Day|URLs|Puzzle & Input|Stars|Python|Rust|Time part 1|Time part 2|
@@ -37,7 +44,7 @@ Solutions are written in Python and/or Rust.
 |Day 9: Movie Theater|[Problem](https://adventofcode.com/2025/day/9) [Input](https://adventofcode.com/2025/day/9/input)|[puzzle.html](resources/year2025_day9_puzzle.html) [input.txt](resources/year2025_day9_input.txt)|*|[day9.py](python/2025/day9.py)|[-](rust/src/2025/day9.rs)|03:07:33|-|
 |Day 10: Factory|[Problem](https://adventofcode.com/2025/day/10) [Input](https://adventofcode.com/2025/day/10/input)|[puzzle.html](resources/year2025_day10_puzzle.html) [input.txt](resources/year2025_day10_input.txt)|*|[day10.py](python/2025/day10.py)|[-](rust/src/2025/day10.rs)|03:42:12|-|
 |Day 11: Reactor|[Problem](https://adventofcode.com/2025/day/11) [Input](https://adventofcode.com/2025/day/11/input)|[puzzle.html](resources/year2025_day11_puzzle.html) [input.txt](resources/year2025_day11_input.txt)|*|[day11.py](python/2025/day11.py)|[-](rust/src/2025/day11.rs)|04:01:17|-|
-|Day 12: Christmas Tree Farm|[Problem](https://adventofcode.com/2025/day/12) [Input](https://adventofcode.com/2025/day/12/input)|[puzzle.html](resources/year2025_day12_puzzle.html) [input.txt](resources/year2025_day12_input.txt)||[-](python/2025/day12.py)|[-](rust/src/2025/day12.rs)|-|-|
+|Day 12: Christmas Tree Farm|[Problem](https://adventofcode.com/2025/day/12) [Input](https://adventofcode.com/2025/day/12/input)|[puzzle.html](resources/year2025_day12_puzzle.html) [input.txt](resources/year2025_day12_input.txt)||[day12.py](python/2025/day12.py)|[-](rust/src/2025/day12.rs)|-|-|
 |[2025](https://adventofcode.com/2025)|[Stats](https://adventofcode.com/2025/leaderboard/self)|[stats.txt](misc/leaderboard_self_2025.html)|19|-|-|-|-|
 
 ## [2024](https://adventofcode.com/2024)
@@ -341,31 +348,31 @@ Solutions are written in Python and/or Rust.
 |[2015](https://adventofcode.com/2015)|[Stats](https://adventofcode.com/2015/leaderboard/self)|[stats.txt](misc/leaderboard_self_2015.html)|32|-|-|-|-|
 
 ##  Summary
-|Day|[2015](https://adventofcode.com/2015) [2015](#2015)|[2016](https://adventofcode.com/2016) [2016](#2016)|[2017](https://adventofcode.com/2017) [2017](#2017)|[2018](https://adventofcode.com/2018) [2018](#2018)|[2019](https://adventofcode.com/2019) [2019](#2019)|[2020](https://adventofcode.com/2020) [2020](#2020)|[2021](https://adventofcode.com/2021) [2021](#2021)|[2022](https://adventofcode.com/2022) [2022](#2022)|[2023](https://adventofcode.com/2023) [2023](#2023)|[2024](https://adventofcode.com/2024) [2024](#2024)|[2025](https://adventofcode.com/2025) [2025](#2025)|Total|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|1|**|**|**|**|**|**|**|**|**|**|**|22|
-|2|**|**|**|**|**|**|**|**|**|**|**|22|
-|3|**|**|**|**|**|**|**|**|**|**|**|22|
-|4|**|**|**|**|**|**|**|**|**|**|**|22|
-|5|**|**|**|**|**|**|**|**|**|**|**|22|
-|6|**|**|**|**|**|**|**|**|**|**|**|22|
-|7|**|**|**|**|*|**|**|**|**|**|**|21|
-|8|**|**|**|**|**|**|**|**|**|**|**|22|
-|9|**|**|**|*|**|**|**|**|**|**|*|20|
-|10|**|**|**|**|**|**|**|**|**|**|*|21|
-|11|**|**|**|**||**|**|**|**|**|*|19|
-|12|**|**|**|**|**|**|**|**|**|**||20|
-|13||**|**|**||**|**|**|**|**||16|
-|14|**|**|**|**|**|**|**|**|**|**||20|
-|15||**||||**|**|**|**|**||12|
-|16||**|**|**|*|**|**|**|**|**||17|
-|17|**|**||||**|**|**|**|**||14|
-|18||**|||*|**|**|**|*|**||12|
-|19||**||||**|**|**|*|**||11|
-|20|*|**|||**|**|**|**|*|**||14|
-|21|**|**||||**|**|**|*|**||13|
-|22||*|||*|**|**|**||**||10|
-|23||**||||**|*|**||**||9|
-|24||**|||**|**||**|*|**||11|
-|25|*|*||*||**|*|**||**||10|
-|Total|32|48|30|30|30|50|46|50|39|50|19|424|
+|Day|[2015](https://adventofcode.com/2015) [2015](#2015)|[2016](https://adventofcode.com/2016) [2016](#2016)|[2017](https://adventofcode.com/2017) [2017](#2017)|[2018](https://adventofcode.com/2018) [2018](#2018)|[2019](https://adventofcode.com/2019) [2019](#2019)|[2020](https://adventofcode.com/2020) [2020](#2020)|[2021](https://adventofcode.com/2021) [2021](#2021)|[2022](https://adventofcode.com/2022) [2022](#2022)|[2023](https://adventofcode.com/2023) [2023](#2023)|[2024](https://adventofcode.com/2024) [2024](#2024)|[2025](https://adventofcode.com/2025) [2025](#2025)|[2026](https://adventofcode.com/2026) [2026](#2026)|Total|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|1|**|**|**|**|**|**|**|**|**|**|**||22|
+|2|**|**|**|**|**|**|**|**|**|**|**||22|
+|3|**|**|**|**|**|**|**|**|**|**|**||22|
+|4|**|**|**|**|**|**|**|**|**|**|**||22|
+|5|**|**|**|**|**|**|**|**|**|**|**||22|
+|6|**|**|**|**|**|**|**|**|**|**|**||22|
+|7|**|**|**|**|*|**|**|**|**|**|**||21|
+|8|**|**|**|**|**|**|**|**|**|**|**||22|
+|9|**|**|**|*|**|**|**|**|**|**|*||20|
+|10|**|**|**|**|**|**|**|**|**|**|*||21|
+|11|**|**|**|**||**|**|**|**|**|*||19|
+|12|**|**|**|**|**|**|**|**|**|**|||20|
+|13||**|**|**||**|**|**|**|**|||16|
+|14|**|**|**|**|**|**|**|**|**|**|||20|
+|15||**||||**|**|**|**|**|||12|
+|16||**|**|**|*|**|**|**|**|**|||17|
+|17|**|**||||**|**|**|**|**|||14|
+|18||**|||*|**|**|**|*|**|||12|
+|19||**||||**|**|**|*|**|||11|
+|20|*|**|||**|**|**|**|*|**|||14|
+|21|**|**||||**|**|**|*|**|||13|
+|22||*|||*|**|**|**||**|||10|
+|23||**||||**|*|**||**|||9|
+|24||**|||**|**||**|*|**|||11|
+|25|*|*||*||**|*|**||**|||10|
+|Total|32|48|30|30|30|50|46|50|39|50|19|0|424|
