@@ -27,10 +27,10 @@ Solutions are written in Python and/or Rust.
 ## [2026](https://adventofcode.com/2026)
 |Day|URLs|Puzzle & Input|Stars|Python|Rust|Time part 1|Time part 2|
 |---|---|---|---|---|---|---|---|
-|Day 1: Dusty Shed|[Problem](https://adventofcode.com/2026/day/1) [Input](https://adventofcode.com/2026/day/1/input)|[puzzle.html](resources/year2026_day1_puzzle.html) [input.txt](resources/year2026_day1_input.txt)||[-](python/2026/day1.py)|[-](rust/src/2026/day1.rs)|-|-|
-|Day 2: Fulminating Farmland|[Problem](https://adventofcode.com/2026/day/2) [Input](https://adventofcode.com/2026/day/2/input)|[puzzle.html](resources/year2026_day2_puzzle.html) [input.txt](resources/year2026_day2_input.txt)||[-](python/2026/day2.py)|[-](rust/src/2026/day2.rs)|-|-|
-|Day 3: Foggy Forest|[Problem](https://adventofcode.com/2026/day/3) [Input](https://adventofcode.com/2026/day/3/input)|[puzzle.html](resources/year2026_day3_puzzle.html) [input.txt](resources/year2026_day3_input.txt)||[-](python/2026/day3.py)|[-](rust/src/2026/day3.rs)|-|-|
-|[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|0|-|-|-|-|
+|Day 1: Dusty Shed|[Problem](https://adventofcode.com/2026/day/1) [Input](https://adventofcode.com/2026/day/1/input)|[puzzle.html](resources/year2026_day1_puzzle.html) [input.txt](resources/year2026_day1_input.txt)||[day1.py](python/2026/day1.py)|[-](rust/src/2026/day1.rs)|-|-|
+|Day 2: Fulminating Farmland|[Problem](https://adventofcode.com/2026/day/2) [Input](https://adventofcode.com/2026/day/2/input)|[puzzle.html](resources/year2026_day2_puzzle.html) [input.txt](resources/year2026_day2_input.txt)||[day2.py](python/2026/day2.py)|[-](rust/src/2026/day2.rs)|-|-|
+|Day 3: Foggy Forest|[Problem](https://adventofcode.com/2026/day/3) [Input](https://adventofcode.com/2026/day/3/input)|[puzzle.html](resources/year2026_day3_puzzle.html) [input.txt](resources/year2026_day3_input.txt)|**|[day3.py](python/2026/day3.py)|[-](rust/src/2026/day3.rs)|08:22:24|08:52:46|
+|[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|2|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
 |Day|URLs|Puzzle & Input|Stars|Python|Rust|Time part 1|Time part 2|
@@ -354,7 +354,7 @@ Solutions are written in Python and/or Rust.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 |1|**|**|**|**|**|**|**|**|**|**|**||22|
 |2|**|**|**|**|**|**|**|**|**|**|**||22|
-|3|**|**|**|**|**|**|**|**|**|**|**||22|
+|3|**|**|**|**|**|**|**|**|**|**|**|**|24|
 |4|**|**|**|**|**|**|**|**|**|**|**||22|
 |5|**|**|**|**|**|**|**|**|**|**|**||22|
 |6|**|**|**|**|**|**|**|**|**|**|**||22|
@@ -377,4 +377,4 @@ Solutions are written in Python and/or Rust.
 |23||**||||**|*|**||**|||9|
 |24||**|||**|**||**|*|**|||11|
 |25|*|*||*||**|*|**||**|||10|
-|Total|32|48|30|30|30|50|46|50|39|50|19|0|424|
+|Total|32|48|30|30|30|50|46|50|39|50|19|2|426|
