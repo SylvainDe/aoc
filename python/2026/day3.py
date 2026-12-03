@@ -31,12 +31,12 @@ def find_straight_squares(points):
                 yield a, d
 
 def find_rotated_squares(points):
-    for i, j in itertools.permutations(points, 2):
+    for i, j in itertools.combinations(sorted(points), 2):
         (ix, iy), (jx, jy) = i, j
         dx, dy = ix - jx, iy - jy
-        k, l = (ix + dy, iy - dx), (jx + dy, jy - dx)
-        if min([i, j, k, l]) == i and k in points and l in points:
-            yield i, j, k, l
+        assert dx <= 0
+        if dy >= 0 and (ix + dy, iy - dx) in points and (jx + dy, jy - dx) in points:
+            yield i, j
 
 def run_tests():
     trees5 = get_2d_points_from_string(

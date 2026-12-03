@@ -1,5 +1,7 @@
 # vi: set shiftwidth=4 tabstop=4 expandtab:
 import datetime
+import functools
+import operator
 import os
 import math
 
@@ -183,11 +185,10 @@ def water_roughness(monster, image):
     return len(water_hashes) - len(found_hashes)
 
 
-def mult(iterator):
-    m = 1
-    for i in iterator:
-        m *= i
-    return m
+def mult(iterable, start=1):
+    """Returns the product of an iterable - like the sum builtin."""
+    return functools.reduce(operator.mul, iterable, start)
+
 
 
 monster = ["                  # ", "#    ##    ##    ###", " #  #  #  #  #  #   "]

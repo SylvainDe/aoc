@@ -11,8 +11,7 @@ def get_str_from_file(file_path=top_dir + "resources/year2026_day2_input.txt"):
         for l in f:
             return l.strip()
 
-waypoints = "roygbv"
-waypoints = {c: i for i, c in enumerate(waypoints)}
+waypoints = {c: i for i, c in enumerate("roygbv")}
 waypoints_nb = len(waypoints)
 
 def get_distance(pos, c):
@@ -32,11 +31,9 @@ def get_max_distance(prog):
         candidates = [(get_distance(pos, c), c) for c in instructions.keys()]
         d, c = max(candidates)
         pos += d
-        count = instructions[c]
-        if count == 1:
+        instructions[c] -= 1
+        if instructions[c] == 0:
             del instructions[c]
-        else:
-            instructions[c] = count -1
     return pos
 
 

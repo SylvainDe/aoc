@@ -1,5 +1,7 @@
 # vi: set shiftwidth=4 tabstop=4 expandtab:
 import datetime
+import functools
+import operator
 import os
 import collections
 
@@ -16,19 +18,18 @@ def get_nbs_from_file(file_path=top_dir + "resources/year2026_day1_input.txt"):
         return get_nbs_from_lines(f.read())
 
 
+def mult(iterable, start=1):
+    """Returns the product of an iterable - like the sum builtin."""
+    return functools.reduce(operator.mul, iterable, start)
+
+
 def get_most_common(nbs):
-    counter = collections.Counter(nbs)
-    res = 1
-    for i, c in counter.most_common(3):
-        res *= i
-    return res
+    return mult(i for i, _ in collections.Counter(nbs).most_common(3))
+
 
 def get_least_common(nbs):
-    counter = collections.Counter(nbs)
-    res = 1
-    for i, c in counter.most_common()[-3:]:
-        res *= i
-    return res
+    return mult(i for i, _ in collections.Counter(nbs).most_common()[-3:])
+
 
 def run_tests():
     nbs = get_nbs_from_lines(
