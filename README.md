@@ -29,6 +29,7 @@ Solutions are written in Python and/or Rust.
 |---|---|---|---|---|---|---|---|
 |Day 1: Dusty Shed|[Problem](https://adventofcode.com/2026/day/1) [Input](https://adventofcode.com/2026/day/1/input)|[puzzle.html](resources/year2026_day1_puzzle.html) [input.txt](resources/year2026_day1_input.txt)||[-](python/2026/day1.py)|[-](rust/src/2026/day1.rs)|-|-|
 |Day 2: Fulminating Farmland|[Problem](https://adventofcode.com/2026/day/2) [Input](https://adventofcode.com/2026/day/2/input)|[puzzle.html](resources/year2026_day2_puzzle.html) [input.txt](resources/year2026_day2_input.txt)||[-](python/2026/day2.py)|[-](rust/src/2026/day2.rs)|-|-|
+|Day 3: Foggy Forest|[Problem](https://adventofcode.com/2026/day/3) [Input](https://adventofcode.com/2026/day/3/input)|[puzzle.html](resources/year2026_day3_puzzle.html) [input.txt](resources/year2026_day3_input.txt)||[-](python/2026/day3.py)|[-](rust/src/2026/day3.rs)|-|-|
 |[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|0|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
