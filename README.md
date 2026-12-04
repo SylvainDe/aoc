@@ -30,8 +30,8 @@ Solutions are written in Python and/or Rust.
 |Day 1: Dusty Shed|[Problem](https://adventofcode.com/2026/day/1) [Input](https://adventofcode.com/2026/day/1/input)|[puzzle.html](resources/year2026_day1_puzzle.html) [input.txt](resources/year2026_day1_input.txt)|**|[day1.py](python/2026/day1.py)|[-](rust/src/2026/day1.rs)|+24h|+24h|
 |Day 2: Fulminating Farmland|[Problem](https://adventofcode.com/2026/day/2) [Input](https://adventofcode.com/2026/day/2/input)|[puzzle.html](resources/year2026_day2_puzzle.html) [input.txt](resources/year2026_day2_input.txt)|**|[day2.py](python/2026/day2.py)|[-](rust/src/2026/day2.rs)|+24h|+24h|
 |Day 3: Foggy Forest|[Problem](https://adventofcode.com/2026/day/3) [Input](https://adventofcode.com/2026/day/3/input)|[puzzle.html](resources/year2026_day3_puzzle.html) [input.txt](resources/year2026_day3_input.txt)|**|[day3.py](python/2026/day3.py)|[-](rust/src/2026/day3.rs)|08:22:24|08:52:46|
-|Day 4: Perilous Pier|[Problem](https://adventofcode.com/2026/day/4) [Input](https://adventofcode.com/2026/day/4/input)|[puzzle.html](resources/year2026_day4_puzzle.html) [input.txt](resources/year2026_day4_input.txt)||[-](python/2026/day4.py)|[-](rust/src/2026/day4.rs)|-|-|
-|[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|6|-|-|-|-|
+|Day 4: Perilous Pier|[Problem](https://adventofcode.com/2026/day/4) [Input](https://adventofcode.com/2026/day/4/input)|[puzzle.html](resources/year2026_day4_puzzle.html) [input.txt](resources/year2026_day4_input.txt)|**|[day4.py](python/2026/day4.py)|[-](rust/src/2026/day4.rs)|03:05:40|03:06:46|
+|[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|8|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
 |Day|URLs|Puzzle & Input|Stars|Python|Rust|Time part 1|Time part 2|
@@ -356,7 +356,7 @@ Solutions are written in Python and/or Rust.
 |1|**|**|**|**|**|**|**|**|**|**|**|**|24|
 |2|**|**|**|**|**|**|**|**|**|**|**|**|24|
 |3|**|**|**|**|**|**|**|**|**|**|**|**|24|
-|4|**|**|**|**|**|**|**|**|**|**|**||22|
+|4|**|**|**|**|**|**|**|**|**|**|**|**|24|
 |5|**|**|**|**|**|**|**|**|**|**|**||22|
 |6|**|**|**|**|**|**|**|**|**|**|**||22|
 |7|**|**|**|**|*|**|**|**|**|**|**||21|
@@ -378,4 +378,4 @@ Solutions are written in Python and/or Rust.
 |23||**||||**|*|**||**|||9|
 |24||**|||**|**||**|*|**|||11|
 |25|*|*||*||**|*|**||**|||10|
-|Total|32|48|30|30|30|50|46|50|39|50|19|6|430|
+|Total|32|48|30|30|30|50|46|50|39|50|19|8|432|
