@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<title>Day 4 - Advent of Code 2026</title>
+<link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+<link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
+<link rel="shortcut icon" href="/favicon.png"/>
+<script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
+</head><!--
+
+
+
+
+Oh, hello!  Funny seeing you here.
+
+I appreciate your enthusiasm, but you aren't going to find much down here.
+There certainly aren't clues to any of the puzzles.  The best surprises don't
+even appear in the source until you unlock them for real.
+
+Please be careful with automated requests; I'm not a massive company, and I can
+only take so much traffic.  Please be considerate so that everyone gets to play.
+
+If you're curious about how Advent of Code works, it's running on some custom
+Perl code. Other than a few integrations (auth, analytics, social media), I
+built the whole thing myself, including the design, animations, prose, and all
+of the puzzles.
+
+The puzzles are most of the work; preparing a new calendar and a new set of
+puzzles takes all of my free time for months every year. A lot of effort went
+into building this thing - I hope you're enjoying playing it as much as I
+enjoyed making it for you!
+
+If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+on Mastodon.
+
+- Eric Wastl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-->
+<body>
+
+<div id="sidebar">
+</div><!--/sidebar-->
+
+<main>
+<article class="day-desc"><h2>--- Day 4: Perilous Pier ---</h2><p>The ever-growing train slowly rolls to a stop near an array of shipping containers at the top secret North Pole <a href="https://en.wikipedia.org/wiki/Container_port" target="_blank"><span title="The docks all point the same direction, so presumably this is a parallel port.">port</span></a>. Although these containers surely hold many useful things, the Elves are specifically looking for a shipment of <em>parabolas</em>.</p>
+<p>The shipping containers are normally well-organized, but things have fallen into mild disarray due to the recent weather. Even the barcodes on the shipping containers have been too damaged to read clearly!</p>
+<p>You'll need to repair the shipping container barcodes before you can track down the parabolas. You go to make a list of all of the existing barcodes, but one of the Elves seems to have anticipated this situation and has already put together the list (your puzzle input) for you.</p>
+<p>Each line of text in the list represents a single <em>barcode</em>. Barcodes consist of an ordered list of any of six colors: <em>red</em> (<code>r</code>), <em>orange</em> (<code>o</code>), <em>yellow</em> (<code>y</code>), <em>green</em> (<code>g</code>), <em>blue</em> (<code>b</code>), and <em>violet</em> (<code>v</code>).</p>
+<p>However, none of the barcodes are in good condition, and parts of the barcodes can't be read at all; whenever a color can't be determined, a question mark (<code>?</code>) is given instead.</p>
+<p>For example:</p>
+<pre><code>rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+</code></pre>
+<p>Because of the damage, all of the barcodes need to be reprinted. There is a barcode printer available, but it costs money to use due to a licensing agreement nobody can quite remember.</p>
+<p>Strangely, the barcode printer charges money <em>per instruction</em> and <em>not</em> based on the length of the barcode being printed. Each instruction consists of a single color, and once you push "print", it will <em>repeat that list of instructions</em> until it has produced a barcode of the desired length. (Once a barcode is printed, the printer's memory is cleared automatically, so you can't reuse instructions between barcodes.)</p>
+<p>So, to produce the barcode <code>rgbrgbrgbr</code>, you <em>could</em> provide the printer with the instructions <code>rgbrgbrgbr</code>, but that would be more expensive than necessary. Instead, you'll need to give it the <em>shortest sequence of instructions</em> possible. If you provide the printer with merely <code>rgb</code>, then it will repeat that sequence until the correct length is reached, producing exactly the desired output of <code>rgbrgbrgbr</code> (the final <code>gb</code> or any future <code>rgb</code>s are cut off automatically). So, the fewest instructions you could give the barcode printer to produce <code>rgbrgbrgbr</code> is <code><em>3</em></code>.</p>
+<p>The next barcode, <code>?rv</code>, contains an <em>illegible color</em>. These colors probably weren't important anyway, so you can have the barcode printer produce <em>any color you like</em> in those positions. So, while instructions like <code>orv</code> would cause the barcode to produce output matching the two known colors in the correct positions, you can be more efficient; the instructions <code>vr</code> would cost only <code><em>2</em></code> and produce the barcode <code>vrv</code> (cutting off the next <code>rvrvrvr...</code>), matching all of the known colors in the barcode you're trying to replace.</p>
+<p>The barcode <code>o??v???y</code> requires a minimum of <em>five</em> instructions to reproduce, such as <code>ovyvo</code>. These instructions would cause the barcode printer to produce <code>ovyvoovy</code>.</p>
+<p>The barcode <code>??bg?v??</code> requires a minimum of <em>four</em> instructions; one way to do this is with <code>bvbg</code>, producing <code>bvbgbvbg</code>.</p>
+<p>The barcode <code>??b?????</code> requires a minimum of <em>one</em> instruction, <code>b</code>, which produces <code>bbbbbbbb</code>.</p>
+<p>The fully-illegible barcode <code>???</code> can be replaced by sending the printer <em>any</em> instructions, so the minimum number of required instructions is <em>one</em> (like, for example, <code>r</code>, which would produce <code>rrr</code>).</p>
+<p>So, in this example, the total number of instructions required to produce every barcode is <code><em>16</em></code> (3 + 2 + 5 + 4 + 1 + 1).</p>
+<p>Figure out the fewest number of instructions required to reprint each barcode in the list. <em>What is the total number of required instructions?</em></p>
+</article>
+<p>To begin, <a href="4/input" target="_blank">get your puzzle input</a>.</p>
+<form method="post" action="4/answer"><input type="hidden" name="level" value="1"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>You can also <span class="share">[Share<span class="share-content">on
+  <a href="https://bsky.app/intent/compose?text=%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4" target="_blank">Bluesky</a>
+  <a href="https://twitter.com/intent/tweet?text=%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=%22Perilous+Pier%22+%2D+Day+4+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F4';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+></span>]</span> this puzzle.</p>
+</main>
+
+<!-- ga -->
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-69522494-1', 'auto');
+ga('set', 'anonymizeIp', true);
+ga('send', 'pageview');
+</script>
+<!-- /ga -->
+</body>
+</html>
