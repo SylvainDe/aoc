@@ -31,6 +31,7 @@ Solutions are written in Python and/or Rust.
 |Day 2: Fulminating Farmland|[Problem](https://adventofcode.com/2026/day/2) [Input](https://adventofcode.com/2026/day/2/input)|[puzzle.html](resources/year2026_day2_puzzle.html) [input.txt](resources/year2026_day2_input.txt)|**|[day2.py](python/2026/day2.py)|[-](rust/src/2026/day2.rs)|+24h|+24h|
 |Day 3: Foggy Forest|[Problem](https://adventofcode.com/2026/day/3) [Input](https://adventofcode.com/2026/day/3/input)|[puzzle.html](resources/year2026_day3_puzzle.html) [input.txt](resources/year2026_day3_input.txt)|**|[day3.py](python/2026/day3.py)|[-](rust/src/2026/day3.rs)|08:22:24|08:52:46|
 |Day 4: Perilous Pier|[Problem](https://adventofcode.com/2026/day/4) [Input](https://adventofcode.com/2026/day/4/input)|[puzzle.html](resources/year2026_day4_puzzle.html) [input.txt](resources/year2026_day4_input.txt)|**|[day4.py](python/2026/day4.py)|[-](rust/src/2026/day4.rs)|03:05:40|03:06:46|
+|Day 5: Rhythmic Factory|[Problem](https://adventofcode.com/2026/day/5) [Input](https://adventofcode.com/2026/day/5/input)|[puzzle.html](resources/year2026_day5_puzzle.html) [input.txt](resources/year2026_day5_input.txt)||[-](python/2026/day5.py)|[-](rust/src/2026/day5.rs)|-|-|
 |[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|8|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
