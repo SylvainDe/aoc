@@ -1101,6 +1101,10 @@ path = "src/2026/day4.rs"
 name = "2026_day5"
 path = "src/2026/day5.rs"
 
+[[bin]]
+name = "2026_day6"
+path = "src/2026/day6.rs"
+
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
