@@ -37,8 +37,7 @@ def get_links(wires):
             links.setdefault(l2, []).append(l)
     return links
 
-def find_center(wires):
-    links = get_links(wires)
+def find_center(links):
     while True:
         c = find_corners(links)
         if len(c) <= 1:
@@ -65,11 +64,7 @@ def find_distances(links, p):
               return distances
 
 
-def find_grid(wires, known_positions, target):
-    links = get_links(wires)
-    # Check scale is valid
-    for (i1, p1), (i2, p2) in itertools.combinations(known_positions.items(), 2):
-        assert find_distances(links, i1)[i2] ==  dist(p1, p2)
+def find_possible_positions(links, known_positions, target):
     # Find distances to target
     target_dist = find_distances(links, target)
     # Find closest
@@ -81,16 +76,47 @@ def find_grid(wires, known_positions, target):
             candidates.add((x + sx * dx, y + sy * dy))
     for (i, pos) in known_positions.items():
         candidates = set(c for c in candidates if target_dist[i] == dist(pos, c))
+    return candidates
+
+def find_grid(links, known_positions, target):
+    # Check scale is valid
+    for (i1, p1), (i2, p2) in itertools.combinations(known_positions.items(), 2):
+        assert find_distances(links, i1)[i2] ==  dist(p1, p2)
+    # Check easy way
+    candidates = find_possible_positions(links, known_positions, target)
     if len(candidates) == 1:
         return candidates.pop()
-    else:
-        # TODO: Distances are not precise enough. I guess we have to build the
-        # full grid :'(
-        print("Ambiguous for ", target, candidates)
+    # Try to identify corners and learn from here
+    corners = find_corners(links)
+    c0 = corners[0]
+    corner_distances = find_distances(links, corners[0])
+    opposite = max(corners, key=lambda c: corner_distances[c])
+    adj = [c for c in corners if c not in (c0, opposite)][0]
+    dist_adj = corner_distances[adj]
+    cand_c0 = find_possible_positions(links, known_positions, c0)
+    cand_adj = find_possible_positions(links, known_positions, adj)
+    new_cands = []
+    for pos0 in cand_c0:
+        i0, j0 = pos0
+        for pos1 in cand_adj:
+            i1, j1 = pos1
+            di, dj = i0 - i1, j0 - j1
+            if (di == 0 and abs(dj) == dist_adj) or (dj == 0 and abs(di) == dist_adj):
+                new_cands.append((pos0, pos1))
+    if len(new_cands) != 1:
+        # Nothing I can do here
+        return None
+    pos0, pos1 = new_cands[0]
+    known_positions = dict(known_positions)
+    known_positions[c0] = pos0
+    known_positions[adj] = pos1
+    candidates = find_possible_positions(links, known_positions, target)
+    if len(candidates) == 1:
+        return candidates.pop()
 
 
 def run_tests():
-    wires = get_wires_from_lines(
+    links = get_links(get_wires_from_lines(
         """7-8
 6-9,8
 1-4,6
@@ -98,15 +124,15 @@ def run_tests():
 9-2,4
 3-1
 8-3"""
-    )
-    assert find_center(wires) ==  6
-    assert find_grid(wires, known_positions={1: (11, 20), 2: (10, 22), 3: (12, 20)}, target=7) == (12, 22)
+    ))
+    assert find_center(links) ==  6
+    assert find_grid(links, known_positions={1: (11, 20), 2: (10, 22), 3: (12, 20)}, target=7) == (12, 22)
 
 
 def get_solutions():
-    wires = get_wires_from_file()
-    # TODO: print(find_center(wires) == 551)
-    print(find_grid(wires, known_positions={1: (47, 30), 2: (29, 59), 3: (56, 35)}, target=2026))
+    links = get_links(get_wires_from_file())
+    print(find_center(links) == 551)
+    print(find_grid(links, known_positions={1: (47, 30), 2: (29, 59), 3: (56, 35)}, target=2026) == (41, 53))
 
 
 if __name__ == "__main__":
