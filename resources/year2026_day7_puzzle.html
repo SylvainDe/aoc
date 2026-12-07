@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8"/>
+<title>Day 7 - Advent of Code 2026</title>
+<link rel="stylesheet" type="text/css" href="/static/style.css?32"/>
+<link rel="stylesheet alternate" type="text/css" href="/static/highcontrast.css?2" title="High Contrast"/>
+<link rel="shortcut icon" href="/favicon.png"/>
+<script>window.addEventListener('click', function(e,s,r){if(e.target.nodeName==='CODE'&&e.detail===3){s=window.getSelection();s.removeAllRanges();r=document.createRange();r.selectNodeContents(e.target);s.addRange(r);}});</script>
+</head><!--
+
+
+
+
+Oh, hello!  Funny seeing you here.
+
+I appreciate your enthusiasm, but you aren't going to find much down here.
+There certainly aren't clues to any of the puzzles.  The best surprises don't
+even appear in the source until you unlock them for real.
+
+Please be careful with automated requests; I'm not a massive company, and I can
+only take so much traffic.  Please be considerate so that everyone gets to play.
+
+If you're curious about how Advent of Code works, it's running on some custom
+Perl code. Other than a few integrations (auth, analytics, social media), I
+built the whole thing myself, including the design, animations, prose, and all
+of the puzzles.
+
+The puzzles are most of the work; preparing a new calendar and a new set of
+puzzles takes all of my free time for months every year. A lot of effort went
+into building this thing - I hope you're enjoying playing it as much as I
+enjoyed making it for you!
+
+If you'd like to hang out, I'm @was.tl on Bluesky and @ericwastl@hachyderm.io
+on Mastodon.
+
+- Eric Wastl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-->
+<body>
+
+<div id="sidebar">
+</div><!--/sidebar-->
+
+<main>
+<article class="day-desc"><h2>--- Day 7: Lava Flows ---</h2><p>The Elves bring the train to a stop at the base of a large volcano. An entire barrel of <em>quantum uncertainty</em> has been buried here under the ash and volcanic rock for security reasons.</p>
+<p>For additional security reasons (and definitely not just because the Elf responsible for bringing the shovel forgot to bring the shovel), the Elves didn't bring the shovel.</p>
+<p>Fortunately, there is an emergency backup shovel nearby, which can be found by following the very convenient emergency backup shovel <em>location instructions</em> (your puzzle input) that one of the Elves keeps taped to the inside of his hat at all times.</p>
+<p>The location instructions describe a set of 2D <em>locations</em>, each named by a unique sequence of capital letters. The locations are described in the following ways:</p>
+<ul>
+<li><em><code>X is at 123,456</code></em> means that location <code>X</code> is at coordinates <code>123,456</code>.</li>
+<li><em><code>Y is -2,+8 from X</code></em> means that location <code>Y</code>'s coordinates can be found by starting at location <code>X</code> and then going <code>-2,+8</code> from there. (So, if <code>X</code> were at <code>123,456</code>, then <code>Y</code> would be at <code>121,464</code>.)</li>
+<li><em><code>Z is between X and Y</code></em> means that location <code>Z</code> is <em>exactly halfway between</em> locations <code>X</code> and <code>Y</code>. (So, if <code>X</code> were at <code>123,456</code> and <code>Y</code> were at <code>121,464</code>, then <code>Z</code> would be at <code>122,460</code>.)</li>
+</ul>
+<p>For example:</p>
+<pre><code>A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B
+</code></pre>
+<p>You can find the <code>SHOVEL</code> by following the instructions as necessary:</p>
+<ul>
+<li><code>SHOVEL</code> is between <code>F</code> and <code>C</code>. <code>F</code> is at <code>9960,13817</code>, but <code>C</code> is unknown.</li>
+<li><code>C</code> is <code>-91,+60</code> from <code>D</code>, but the location of <code>D</code> is unknown.</li>
+<li><code>D</code> is between <code>E</code> (at <code>10379,13888</code>) and <code>B</code> (unknown).</li>
+<li><code>B</code> is <code>+17,-161</code> from <code>A</code> (which is at <code>10606,13707</code>). So, <code>B</code> must be at <code>10623,13546</code>.</li>
+<li>Now that <code>B</code> and <code>E</code> are known, <code>D</code> must be exactly halfway between them at <code>10501,13717</code>.</li>
+<li>That means <code>C</code> must be at <code>10410,13777</code> (<code>-91,+60</code> from <code>D</code>).</li>
+<li>Since <code>SHOVEL</code> is exactly halfway between <code>F</code> (<code>9960,13817</code>) and <code>C</code>, <code>SHOVEL</code> must be at <code>10185,13797</code>.</li>
+</ul>
+<p>So, in this example, the <code>SHOVEL</code> is at <code><em>10185,13797</em></code>.</p>
+<p>As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. <em>What are the coordinates of the <code>SHOVEL</code>?</em></p>
+</article>
+<p>To begin, <a href="7/input" target="_blank">get your puzzle input</a>.</p>
+<form method="post" action="7/answer"><input type="hidden" name="level" value="1"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>You can also <span class="share">[Share<span class="share-content">on
+  <a href="https://bsky.app/intent/compose?text=%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7" target="_blank">Bluesky</a>
+  <a href="https://twitter.com/intent/tweet?text=%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=%22Lava+Flows%22+%2D+Day+7+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F7';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+></span>]</span> this puzzle.</p>
+</main>
+
+<!-- ga -->
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-69522494-1', 'auto');
+ga('set', 'anonymizeIp', true);
+ga('send', 'pageview');
+</script>
+<!-- /ga -->
+</body>
+</html>
