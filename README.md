@@ -34,6 +34,7 @@ Solutions are written in Python and/or Rust.
 |Day 5: Rhythmic Factory|[Problem](https://adventofcode.com/2026/day/5) [Input](https://adventofcode.com/2026/day/5/input)|[puzzle.html](resources/year2026_day5_puzzle.html) [input.txt](resources/year2026_day5_input.txt)|**|[day5.py](python/2026/day5.py)|[-](rust/src/2026/day5.rs)|00:49:13|00:54:05|
 |Day 6: Obscured Airfield|[Problem](https://adventofcode.com/2026/day/6) [Input](https://adventofcode.com/2026/day/6/input)|[puzzle.html](resources/year2026_day6_puzzle.html) [input.txt](resources/year2026_day6_input.txt)|**|[day6.py](python/2026/day6.py)|[-](rust/src/2026/day6.rs)|08:10:22|+24h|
 |Day 7: Lava Flows|[Problem](https://adventofcode.com/2026/day/7) [Input](https://adventofcode.com/2026/day/7/input)|[puzzle.html](resources/year2026_day7_puzzle.html) [input.txt](resources/year2026_day7_input.txt)|*|[day7.py](python/2026/day7.py)|[-](rust/src/2026/day7.rs)|03:54:59|-|
+|Day 8: Word Pass|[Problem](https://adventofcode.com/2026/day/8) [Input](https://adventofcode.com/2026/day/8/input)|[puzzle.html](resources/year2026_day8_puzzle.html) [input.txt](resources/year2026_day8_input.txt)||[-](python/2026/day8.py)|[-](rust/src/2026/day8.rs)|-|-|
 |[2026](https://adventofcode.com/2026)|[Stats](https://adventofcode.com/2026/leaderboard/self)|[stats.txt](misc/leaderboard_self_2026.html)|13|-|-|-|-|
 
 ## [2025](https://adventofcode.com/2025)
