@@ -2,7 +2,7 @@
 import datetime
 import os
 import itertools
-
+import math
 
 top_dir = os.path.dirname(os.path.abspath(__file__)) + "/../../"
 
@@ -31,44 +31,29 @@ def gen_pwd_naive(params):
         seed += "".join(reversed(seed[i:2*i+1]))
 
 
+def get_char_backward(pos, seed):
+    l = len(seed)
+    while True:
+        if pos < l:
+            return seed[pos]
+        # After iteration i (counting from 0), we have: l + ((i+1) * (i+2) // 2) chars
+        # Char at position pos was generated at iteration n such that:
+        #   l + (n * (n+1) // 2) < pos <= l + ((n+1) * (n+2) // 2)
+        # So:
+        #   n * (n+1) < 2 * (pos - l) <= (n+1) * (n+2)
+        #   n² + n < 2 * (pos - l) <= n² + 3n + 2
+        #   n = (sqrt(8 * (pos - l) + 1) - 1) // 2
+        n = int((math.sqrt(8 * (pos - l) + 1) - 1) // 2)
+        # At iteration i, char at position pos (if in the correct windows),
+        # get copied to: l + (i * (i+1) // 2) + 2*i - pos
+        # Hence, before it got copied at this iteration, its position was
+        pos = l + (n * (n+1) // 2) + 2*n - pos
 
-def gen_pwd_opti(params):  # Work in progress
+
+def gen_pwd_opti(params):
     seed, start, pwd_len = params
     start -= 1 # Index from 0
-    needed_l = start + pwd_len
-    initial_len = len(seed)
-    # Trying to find if we can generate the positions where an initial value will be
-    # This is still waaaaay too slow but this could be a good basis for future maths
-    example_idx = 2
-    example_c = seed[example_idx]
-    example_known = [idx for idx, c in enumerate(seed) if c == example_c]
-    for i in itertools.count():
-        # Trying to find explicit formula
-        leng = len(seed)
-        assert leng == initial_len + (i * (i+1) // 2)
-        if leng >= needed_l:
-            return seed[start:needed_l]
-        added = seed[i:2*i+1]
-        added_rev = "".join(reversed(added))
-        seed += added_rev
-        # Checking various relationships (where off-by-one errors are way too easy)
-        # In particular, at iteration i, a value at position idx (in the window (i, 2i))
-        # will end up being copied at a position which can be computed. Other values are
-        # not copied.
-        # Could we try to work backward from here ? By computing the iteration number first ?
-        for idx in range(i, 2 * i + 1):
-            assert seed[idx] == added[idx - i]
-            assert seed[idx] == added_rev[2*i - idx]
-            assert seed[idx] == seed[leng + 2*i - idx]
-            assert seed[idx] == seed[initial_len + (i * (i+1) // 2) + 2*i - idx]
-        for idx in reversed(example_known):
-            if idx < i:
-                break
-            if idx <= 2 * i:
-                example_known.append(leng + 2 * i - idx)
-        assert len(seed) == initial_len + ((i+1) * (i+2) // 2)
-        assert example_known == [idx for idx, c in enumerate(seed) if c == example_c]
-
+    return "".join(get_char_backward(p, seed) for p in range(start, start + pwd_len))
 
 def run_tests():
     params = get_params_from_lines(
@@ -80,13 +65,13 @@ Password length: 8
     assert gen_pwd_naive(params) == "dceacbed"
     assert gen_pwd_opti(params) == "dceacbed"
     seed, start, pwd_len = params
-    # gen_pwd_opti((seed, start + 100000000000000, pwd_len))
+    assert gen_pwd_opti((seed, start + 100000000000000, pwd_len)) == "edebcaac"
 
 def get_solutions():
     params = get_params_from_file()
     print(gen_pwd_naive(params) == "qckhtgkcntgrrkhh")
     seed, start, pwd_len = params
-    # gen_pwd_opti((seed, start + 100000000000000, pwd_len))
+    print(gen_pwd_opti((seed, start + 100000000000000, pwd_len)) == "kgthkrqtncthkrqc")
 
 
 if __name__ == "__main__":
