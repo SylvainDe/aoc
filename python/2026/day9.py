@@ -1,7 +1,7 @@
 # vi: set shiftwidth=4 tabstop=4 expandtab:
 import datetime
 import os
-
+import itertools
 
 top_dir = os.path.dirname(os.path.abspath(__file__)) + "/../../"
 
@@ -46,61 +46,135 @@ tile_directions = {
     'J': (up, left),
 }
 
+directions_to_tiles = dict()
+for t, (dir1, dir2) in tile_directions.items():
+    directions_to_tiles[(dir1, dir2)] = t
+    directions_to_tiles[(dir2, dir1)] = t
+
 def time_to_print_board(tiles):
     return sum((i + 1 + 1000 * j) * time_to_print_tile[t] for (i, j), t in tiles.items())
-
-
-def find_tile(dir1, dir2):
-    for c, dirs in tile_directions.items():
-        if dirs == (dir1, dir2) or dirs == (dir2, dir1):
-            return c
-    assert False
 
 
 def print_tiles(tiles):
     i_vals = [i for i, _ in tiles]
     j_vals = [j for _, j in tiles]
     j_range = list(range(min(j_vals), max(j_vals) + 1))
+    print("  " + "".join(str((j//100) % 10) for j in j_range))
+    print("  " + "".join(str((j//10) % 10) for j in j_range))
+    print("  " + "".join(str(j % 10) for j in j_range))
     for i in range(min(i_vals), max(i_vals) + 1):
         print(str(i) + " " + "".join(tiles.get((i, j), "#") for j in j_range))
 
 
-def repair_tiles(tiles):
+def repair_tiles(tiles, strict=True):
     tiles = dict(tiles)
     to_check = set(tiles.keys())
     while to_check:
         p = to_check.pop()
         if tiles[p] != '.':
             continue
-        x, y = p
-        links = []
-        unknown = []
-        for d in directions:
-            dx, dy = d
-            p2 = (x + dx, y + dy)
-            t2 = tiles.get(p2, None)
-            if t2 is not None:
-                if t2 == '.':
-                    unknown.append(d)
-                elif (-dx, -dy) in tile_directions[t2]:
-                    links.append(d)
-        assert 0 <= len(links) <= 2
-        assert len(unknown) + len(links) >= 2
+        links, unknown = find_links_and_unknown(p, tiles, strict)
         if len(links) == 2 or len(unknown) + len(links) == 2:
+            x, y = p
             # Unknown can be determined
             to_check.update((x + dx, y + dy) for dx, dy in unknown)
             if len(links) != 2:
                 links.extend(unknown)
-            dir1, dir2 = links
-            c = find_tile(dir1, dir2)
+            c = directions_to_tiles[tuple(links)]
             tiles[p] = c
     return tiles
 
 
 def repair_loop(tiles):
-    tiles = dict(tiles)
-    # TODO
-    return tiles
+    tiles = repair_tiles(tiles, strict=False)
+    if not check_tiles_consistency(tiles) or not check_tiles_loop(tiles):
+        return None
+    candidates = dict()
+    for p, t in tiles.items():
+        if t == '.':
+            links, unknown = find_links_and_unknown(p, tiles)
+            if len(links) == 0:
+                options = [directions_to_tiles[comb] for comb in itertools.combinations(unknown, 2)]
+            else:
+                assert len(links) == 1
+                link = links[0]
+                options = [directions_to_tiles[(link, u)] for u in unknown]
+            candidates[p] = options
+    if not candidates:
+        return tiles
+    p, options = min(candidates.items(), key=lambda t: len(t[1]))
+    # print("Will try options", options, "for", p, "(", len(candidates), "values unknown)")
+    for op in options:
+        tiles2 = dict(tiles)
+        tiles2[p] = op
+        tiles2 = repair_loop(tiles2)
+        if tiles2 is not None:
+            return tiles2
+    return None
+
+
+def find_links_and_unknown(p, tiles, strict=True):
+    x, y = p
+    links = []
+    unknown = []
+    for d in directions:
+        dx, dy = d
+        p2 = (x + dx, y + dy)
+        t2 = tiles.get(p2, None)
+        if t2 is not None:
+            if t2 == '.':
+                unknown.append(d)
+            elif (-dx, -dy) in tile_directions[t2]:
+                links.append(d)
+    # These should be true but may not be when trying things
+    if strict:
+        assert 0 <= len(links) <= 2
+        assert len(unknown) + len(links) >= 2
+    return links, unknown
+
+
+def get_neighbours(pos, t):
+    x, y = pos
+    return [(x + dx, y + dy) for dx, dy in tile_directions[t]]
+
+
+def check_tiles_consistency(tiles):
+    for p, t in tiles.items():
+        links, unknown = find_links_and_unknown(p, tiles, strict=False)
+        if len(links) > 2:
+            return False
+        if len(links) + len(unknown) < 2:
+            return False
+        if t != '.':
+            for n in get_neighbours(p, t):
+                t2 = tiles[n]
+                if t2 == '.':
+                    continue
+                if p not in get_neighbours(n, t2):
+                    return False
+    return True
+
+def check_tiles_loop(tiles):
+    seen = set()
+    for p in tiles:
+        if p in seen:
+            continue
+        seen.add(p)
+        loop = set()
+        prev = None
+        # Follow the loop
+        while True:
+            if p in loop:
+                return len(loop) == len(tiles)
+            loop.add(p)
+            t = tiles[p]
+            if t == ".":
+                seen.update(loop)
+                break
+            n = [n for n in get_neighbours(p, t) if n != prev][0]
+            prev, p = p, n
+    # No loop found - assume everything is valid so far
+    return True
 
 
 def run_tests():
@@ -161,7 +235,7 @@ FJLJFJ
 L7F7L7
 FJ|L7|
 L-J#LJ""")
-#    print(repair_loop(tiles1) == tiles1_loop)
+    assert repair_loop(tiles1) == tiles1_loop
     assert time_to_print_board(tiles1_loop) == 662985
 
     tiles3_loop = get_tiles_from_string(
@@ -175,14 +249,28 @@ F--JF-7F7|
 |||F7|LJLJ
 |||||L---7
 LJLJL----J""")
-#    print(repair_loop(tiles3) == tiles3_loop)
+    assert repair_loop(tiles3) == tiles3_loop
     assert time_to_print_board(tiles3_loop) == 2663193
+
+    # Personal tests for check_tiles_loop
+    tiles_loop_fail = get_tiles_from_string(
+            """F7.
+LJ.""")
+    tiles_loop_success = get_tiles_from_string(
+            """F7
+LJ""")
+    tiles_loop_success2 = get_tiles_from_string(
+            """F7
+L.""")
+    assert not check_tiles_loop(tiles_loop_fail)
+    assert check_tiles_loop(tiles_loop_success)
+    assert check_tiles_loop(tiles_loop_success2)
 
 
 def get_solutions():
     tiles = get_tiles_from_file()
     print(time_to_print_board(repair_tiles(tiles)) == 8088006628)
-#    print(time_to_print_board(repair_loop(tiles)))
+    # Works but is slow: print(time_to_print_board(repair_loop(tiles)) == 8770222102)
 
 
 if __name__ == "__main__":
