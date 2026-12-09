@@ -194,12 +194,46 @@ LJLJL----J
 </code></pre>
 <p>Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. <em>How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?</em></p>
 </article>
-<p>To begin, <a href="9/input" target="_blank">get your puzzle input</a>.</p>
-<form method="post" action="9/answer"><input type="hidden" name="level" value="1"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>Your puzzle answer was <code>8088006628</code>.</p><p class="day-success">The first half of this puzzle is complete! It provides one gold star: *</p>
+<article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>It still isn't clear where the remaining damaged traces need to go, so you analyze the components on the other side of the mainboard. After some careful scrutiny (and accidentally poking yourself at least once with a particularly sharp bit of wire), you determine that the machine will only function if every trace on the board forms <em>a single connected circuit</em>.</p>
+<p>You'll need to deduce the shape of every damaged trace on the board so that all of the traces form a single giant closed loop. Consider again where the first example from above left off:</p>
+<pre><code>F-7#F7
+L.....
+F..JF.
+L..7..
+F.....
+L-J#LJ
+</code></pre>
+<p>You can repair the rest of the damaged traces to make a single closed loop like this:</p>
+<pre><code>F-7#F7
+L7|FJ|
+FJLJFJ
+L7F7L7
+FJ|L7|
+L-J#LJ
+</code></pre>
+<p>Printing the above mainboard would take <code><em>662985</em></code> microseconds.</p>
+<p>The larger example mainboard from above can be repaired like this:</p>
+<pre><code>F7F-7F7F-7
+|||FJ||L7|
+||||FJL-J|
+|LJLJF---J
+L--7#L---7
+F--JF-7F7|
+|F7#L7||||
+|||F7|LJLJ
+|||||L---7
+LJLJL----J
+</code></pre>
+<p>This larger mainboard would take <code><em>2663193</em></code> microseconds to print.</p>
+<p>Figure out how to fully repair every damaged trace in the soft serve machine's mainboard. <em>How many microseconds would it take to print?</em></p>
+</article>
+<form method="post" action="9/answer"><input type="hidden" name="level" value="2"/><p>Answer: <input type="text" name="answer" autocomplete="off"/> <input type="submit" value="[Submit]"/></p></form>
+<p>Although it hasn't changed, you can still <a href="9/input" target="_blank">get your puzzle input</a>.</p>
 <p>You can also <span class="share">[Share<span class="share-content">on
-  <a href="https://bsky.app/intent/compose?text=%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9" target="_blank">Bluesky</a>
-  <a href="https://twitter.com/intent/tweet?text=%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
-  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
+  <a href="https://bsky.app/intent/compose?text=I%27ve+completed+Part+One+of+%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9" target="_blank">Bluesky</a>
+  <a href="https://twitter.com/intent/tweet?text=I%27ve+completed+Part+One+of+%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026&amp;url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9&amp;related=ericwastl&amp;hashtags=AdventOfCode" target="_blank">Twitter</a>
+  <a href="javascript:void(0);" onclick="var ms; try{ms=localStorage.getItem('mastodon.server')}finally{} if(typeof ms!=='string')ms=''; ms=prompt('Mastodon Server?',ms); if(typeof ms==='string' && ms.length){this.href='https://'+ms+'/share?text=I%27ve+completed+Part+One+of+%22Peaceful+Parlor%22+%2D+Day+9+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F9';try{localStorage.setItem('mastodon.server',ms);}finally{}}else{return false;}" target="_blank">Mastodon</a
 ></span>]</span> this puzzle.</p>
 </main>
 
