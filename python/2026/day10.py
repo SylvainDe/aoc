@@ -64,13 +64,39 @@ def get_nb_instructions(region):
     return sum(find_nearest(pos, "S", region) for pos, c in region.items() if c == '@')
 
 
+# This solution works but is way too slow.
+# A strategy should be put in place to put priority on
+# solution going in the correct direction and/or getting
+# rid of useless moves
+def get_nb_instructions_with_broadcast_naive(region):
+    # TODO: here we do not check that robot do not mess with each other but we could/should
+    distances = dict()
+    positions = set([tuple(sorted(pos for pos, c in region.items() if c == '@'))])
+    for distance in itertools.count():
+        positions2 = set()
+        for p in positions:
+            if p in distances:
+                continue
+            elif all(region[pos] == 'S' for pos in p):
+                return distance
+            else:
+                # print(p, distance, [region[pos] for pos in p])
+                # input()
+                distances[p] = distance
+                for dx, dy in directions:
+                    n = [(x + dx, y + dy) for x, y in p]
+                    positions2.add(tuple(sorted(neigh if neigh in region else pos for neigh, pos in zip(n, p))))
+        positions = positions2
+    return 0
+
+
 def mult(iterable, start=1):
     """Returns the product of an iterable - like the sum builtin."""
     return functools.reduce(operator.mul, iterable, start)
 
 
-def part1(map_):
-    return mult(get_nb_instructions(r) for r in map_)
+def get_region_product(map_, func):
+    return mult(func(r) for r in map_)
 
 
 def run_tests():
@@ -101,12 +127,14 @@ def run_tests():
 #.#....S#.....#S#...#..S#
 #########################"""
     )
-    assert part1(map_) == 48384
+    assert get_region_product(map_, func=get_nb_instructions) == 48384
+    assert get_region_product(map_, func=get_nb_instructions_with_broadcast_naive) == 21 * 16 * 34
 
 
 def get_solutions():
     map_ = get_map_from_file()
-    print(part1(map_) == 41733120000)
+    print(get_region_product(map_, func=get_nb_instructions) == 41733120000)
+    # TODO: To slow: print(get_region_product(map_, func=get_nb_instructions_with_broadcast_naive))
 
 
 if __name__ == "__main__":
