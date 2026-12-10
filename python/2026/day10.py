@@ -1,6 +1,7 @@
 # vi: set shiftwidth=4 tabstop=4 expandtab:
 import datetime
 import functools
+import heapq
 import itertools
 import operator
 import os
@@ -90,6 +91,39 @@ def get_nb_instructions_with_broadcast_naive(region):
     return 0
 
 
+# Maybe this could be cached somehow...
+def get_optimistic_heuristic(positions, region, target):
+    return max(find_nearest(pos, target, region) for pos in positions)
+
+
+def get_nb_instructions_with_broadcast(region, target='S'):
+    # TODO: here we do not check that robot do not mess with each other but we could/should
+    distances = dict()
+    positions = tuple(sorted(pos for pos, c in region.items() if c == '@'))
+    d = 0
+    # (optimistic distance (including already done), -current distance, positions)
+    heap = [(d + get_optimistic_heuristic(positions, region, target), -d, positions)]
+    prev_opti_dist = 0
+    while heap:
+        optimistic_d, d, positions = heapq.heappop(heap)
+        d *= -1
+        if prev_opti_dist != optimistic_d:
+            # print("Optimistic d:", optimistic_d, "Distance so far:", d, "Heap size:", len(heap))
+            prev_opti_dist = optimistic_d
+        if positions in distances and d >= distances[positions]:
+            continue
+        if optimistic_d == d:
+            assert all(region[pos] == target for pos in positions)
+            return d
+        distances[positions] = d
+        d2 = d + 1
+        for dx, dy in directions:
+            neigh = [(x + dx, y + dy) for x, y in positions]
+            positions2 = tuple(sorted(n if n in region else p for n, p in zip(neigh, positions)))
+            optimistic_d2 = d2 + get_optimistic_heuristic(positions2, region, target)
+            heapq.heappush(heap, (optimistic_d2, -d2, positions2))
+    assert False
+
 def mult(iterable, start=1):
     """Returns the product of an iterable - like the sum builtin."""
     return functools.reduce(operator.mul, iterable, start)
@@ -128,13 +162,18 @@ def run_tests():
 #########################"""
     )
     assert get_region_product(map_, func=get_nb_instructions) == 48384
+    for m, r in zip(map_, [21, 16, 34]):
+        assert get_nb_instructions_with_broadcast_naive(m) == r
+        assert get_nb_instructions_with_broadcast(m) == r
     assert get_region_product(map_, func=get_nb_instructions_with_broadcast_naive) == 21 * 16 * 34
+    assert get_region_product(map_, func=get_nb_instructions_with_broadcast) == 21 * 16 * 34
 
 
 def get_solutions():
     map_ = get_map_from_file()
     print(get_region_product(map_, func=get_nb_instructions) == 41733120000)
-    # TODO: To slow: print(get_region_product(map_, func=get_nb_instructions_with_broadcast_naive))
+    # Works but is very slow:
+    # print(get_region_product(map_, func=get_nb_instructions_with_broadcast) == 928742400)
 
 
 if __name__ == "__main__":
