@@ -71,12 +71,73 @@ def run_instuction_backward(instruction, val):
 def run_instuctions_backward(instructions, val=2026):
     vals = set([val])
     for idx, i in enumerate(reversed(instructions)):
-        print(idx, "/", len(instructions), len(vals))
         vals2 = set()
         for v in vals:
             vals2.update(run_instuction_backward(i, v))
         vals = vals2
     return vals
+
+
+def restrict_range_from_comp(comp, r, expected_val=True):
+    if comp is None:
+        return r if expected_val else (0, -1)
+    beg, end = r
+    assert beg <= end
+    op_comp, val_comp = comp
+    if beg <= val_comp <= end:
+        if op_comp == ">":
+            return (val_comp+1, end) if expected_val else (beg, val_comp)
+        if op_comp == "<":
+            return (beg, val_comp-1) if expected_val else (val_comp, end)
+    else:
+        if op_comp == ">":
+            return r if (beg > val_comp) == expected_val else (0, -1)
+        if op_comp == "<":
+            return r if (end < val_comp) == expected_val else (0, -1)
+    assert False
+
+
+def run_instuction_backward_on_range(instruction, r):
+    beg, end = r
+    acc_coef, n, comp = instruction
+    before = tuple(sorted(((val - n) * acc_coef for val in r)))
+    ret = set()
+    (beg1, end1) = restrict_range_from_comp(comp, before, True)
+    if beg1 <= end1:
+        ret.add((beg1, end1))
+    (beg2, end2) = restrict_range_from_comp(comp, r, False)
+    if beg2 <= end2:
+        ret.add((beg2, end2))
+    return ret
+
+
+def run_instuctions_backward_with_ranges(instructions, val=2026):
+    # Maybe using we should have gone for another representation like:
+    # [(val, val+1)] to be able to represent empty ranges...
+    ranges = [(val, val)]
+    for idx, i in enumerate(reversed(instructions)):
+        ranges2 = set()
+        for r in ranges:
+            ranges2.update(run_instuction_backward_on_range(i, r))
+        if not ranges2:
+            ranges = []
+            break
+        # Merge ranges
+        ranges = []
+        beg1, end1 = None, None
+        for beg2, end2 in sorted(ranges2):
+            if beg1 is None:
+                beg1, end1 = beg2, end2
+                continue
+            assert beg1 <= beg2 <= end2
+            # Can be merged
+            if beg2 <= end1 + 1:
+                end1 = max(end1, end2)
+            else:
+                ranges.append((beg1, end1))
+                beg1, end1 = beg2, end2
+        ranges.append((beg1, end1))
+    return sum((e - b + 1) for b, e in ranges)
 
 
 def run_tests():
@@ -95,13 +156,15 @@ acc = 4769 - acc if acc < 2385
 acc = acc + -359"""
     )
     assert run_instuctions(instructions) == 3545
-    assert sorted(run_instuctions_backward(instructions)) == [412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447, 448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477, 478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507]
+    ret = [412, 415, 416, 421, 422, 423, 424, 429, 430, 433, 438, 441, 442, 447, 448, 449, 450, 455, 456, 459, 460, 463, 464, 469, 470, 471, 472, 477, 478, 481, 486, 489, 490, 495, 496, 497, 498, 503, 504, 507]
+    assert sorted(run_instuctions_backward(instructions)) == ret
+    assert run_instuctions_backward_with_ranges(instructions) == len(ret)
 
 
 def get_solutions():
     instructions = get_instructions_from_file()
     print(run_instuctions(instructions) == 21287311)
-    # TODO: Too slow: print(len(run_instuctions_backward(instructions)))
+    print(run_instuctions_backward_with_ranges(instructions) == 163773742155016)
 
 
 if __name__ == "__main__":
