@@ -1,5 +1,6 @@
 # vi: set shiftwidth=4 tabstop=4 expandtab:
 import datetime
+import math
 import os
 import re
 
@@ -78,37 +79,21 @@ def run_instructions_backward(instructions, val=2026):
     return vals
 
 
-def restrict_range_from_comp(comp, r, expected_val=True):
-    if comp is None:
-        return r if expected_val else (0, -1)
-    beg, end = r
-    assert beg <= end
-    op_comp, val_comp = comp
-    if beg <= val_comp <= end:
-        if op_comp == ">":
-            return (val_comp+1, end) if expected_val else (beg, val_comp)
-        if op_comp == "<":
-            return (beg, val_comp-1) if expected_val else (val_comp, end)
-    else:
-        if op_comp == ">":
-            return r if (beg > val_comp) == expected_val else (0, -1)
-        if op_comp == "<":
-            return r if (end < val_comp) == expected_val else (0, -1)
-    assert False
+def clip_ranges(ranges, mini=-math.inf, maxi=math.inf):
+    return [(max(beg, mini), min(end, maxi)) for beg, end in ranges if beg <= maxi and end >= mini]
 
 
-def run_instruction_backward_on_range(instruction, r):
-    beg, end = r
+def run_instruction_backward_on_ranges(instruction, ranges):
     acc_coef, n, comp = instruction
-    before = tuple(sorted(((val - n) * acc_coef for val in r)))
-    ret = set()
-    (beg1, end1) = restrict_range_from_comp(comp, before, True)
-    if beg1 <= end1:
-        ret.add((beg1, end1))
-    (beg2, end2) = restrict_range_from_comp(comp, r, False)
-    if beg2 <= end2:
-        ret.add((beg2, end2))
-    return ret
+    before = [tuple(sorted((val -n) * acc_coef for val in r)) for r in ranges]
+    if comp is None:
+        return before
+    op_comp, val_comp = comp
+    if op_comp == ">":
+        return clip_ranges(before, mini=val_comp+1) + clip_ranges(ranges, maxi=val_comp)
+    else:
+        assert op_comp == "<"
+        return clip_ranges(before, maxi=val_comp-1) + clip_ranges(ranges, mini=val_comp)
 
 
 def merge_ranges(ranges):
@@ -136,10 +121,7 @@ def run_instructions_backward_with_ranges(instructions, val=2026):
     # [(val, val+1)] to be able to represent empty ranges...
     ranges = [(val, val)]
     for idx, i in enumerate(reversed(instructions)):
-        ranges2 = set()
-        for r in ranges:
-            ranges2.update(run_instruction_backward_on_range(i, r))
-        ranges = merge_ranges(ranges2)
+        ranges = merge_ranges(run_instruction_backward_on_ranges(i, ranges))
     return sum((e - b + 1) for b, e in ranges)
 
 
@@ -174,46 +156,6 @@ acc = acc + -359"""
     assert merge_ranges([(0, 5), (7, 10)]) == [(0, 5), (7, 10)]
     assert merge_ranges([(0, 0), (1, 1)]) == [(0, 1)]
     assert merge_ranges([(0, 0), (2, 2)]) == [(0, 0), (2, 2)]
-
-    # Test restrict_range_from_comp
-    # Comparison is None
-    assert restrict_range_from_comp(None, (1, 3), True) == (1, 3)
-    assert restrict_range_from_comp(None, (1, 3), False) == (0, -1)
-    # Comparison is above/below the full range
-    assert restrict_range_from_comp((">", 0), (1, 3), True) == (1, 3)
-    assert restrict_range_from_comp((">", 0), (1, 3), False) == (0, -1)
-    assert restrict_range_from_comp(("<", 5), (1, 3), True) == (1, 3)
-    assert restrict_range_from_comp(("<", 5), (1, 3), False) == (0, -1)
-    # Comparison on a range with a single item
-    assert restrict_range_from_comp((">", 0), (1, 1), True) == (1, 1)
-    assert restrict_range_from_comp((">", 0), (1, 1), False) == (0, -1)
-    assert restrict_range_from_comp((">", 1), (1, 1), True) == (2, 1)
-    assert restrict_range_from_comp((">", 1), (1, 1), False) == (1, 1)
-    assert restrict_range_from_comp((">", 2), (1, 1), True) == (0, -1)
-    assert restrict_range_from_comp((">", 2), (1, 1), False) == (1, 1)
-    assert restrict_range_from_comp(("<", 0), (1, 1), True) == (0, -1)
-    assert restrict_range_from_comp(("<", 0), (1, 1), False) == (1, 1)
-    assert restrict_range_from_comp(("<", 1), (1, 1), True) == (1, 0)
-    assert restrict_range_from_comp(("<", 1), (1, 1), False) == (1, 1)
-    assert restrict_range_from_comp(("<", 2), (1, 1), True) == (1, 1)
-    assert restrict_range_from_comp(("<", 2), (1, 1), False) == (0, -1)
-    # Comparison from somewhere in the range
-    assert restrict_range_from_comp((">", 1), (1, 4), True) == (2, 4)
-    assert restrict_range_from_comp((">", 1), (1, 4), False) == (1, 1)
-    assert restrict_range_from_comp((">", 2), (1, 4), True) == (3, 4)
-    assert restrict_range_from_comp((">", 2), (1, 4), False) == (1, 2)
-    assert restrict_range_from_comp((">", 3), (1, 4), True) == (4, 4)
-    assert restrict_range_from_comp((">", 3), (1, 4), False) == (1, 3)
-    assert restrict_range_from_comp((">", 4), (1, 4), True) == (5, 4)
-    assert restrict_range_from_comp((">", 4), (1, 4), False) == (1, 4)
-    assert restrict_range_from_comp(("<", 1), (1, 4), True) == (1, 0)
-    assert restrict_range_from_comp(("<", 1), (1, 4), False) == (1, 4)
-    assert restrict_range_from_comp(("<", 2), (1, 4), True) == (1, 1)
-    assert restrict_range_from_comp(("<", 2), (1, 4), False) == (2, 4)
-    assert restrict_range_from_comp(("<", 3), (1, 4), True) == (1, 2)
-    assert restrict_range_from_comp(("<", 3), (1, 4), False) == (3, 4)
-    assert restrict_range_from_comp(("<", 4), (1, 4), True) == (1, 3)
-    assert restrict_range_from_comp(("<", 4), (1, 4), False) == (4, 4)
 
 
 
